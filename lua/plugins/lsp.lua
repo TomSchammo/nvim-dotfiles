@@ -50,25 +50,18 @@ return {
 			end,
 		})
 
+		vim.lsp.config("*", {
+			capabilities = capabilities,
+		})
+
+		vim.lsp.config("pyright", {
+			cmd_env = {
+				PYTHONPATH = "/opt/homebrew/opt/python@3.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages",
+			},
+		})
+
 		require("mason-lspconfig").setup({
 			ensure_installed = { "lua_ls", "pyright", "clangd", "bashls", "ltex", "texlab", "marksman", "cmake" },
-			handlers = {
-				function(server_name)
-					-- Get default config from lspconfig
-					local config = require("lspconfig.server_configurations")[server_name].default_config
-
-					-- Configure using native API
-					vim.lsp.config(server_name, {
-						cmd = config.cmd,
-						filetypes = config.filetypes,
-						root_dir = config.root_dir,
-						settings = config.settings,
-						capabilities = capabilities,
-					})
-
-					vim.lsp.enable(server_name)
-				end,
-			},
 		})
 	end,
 }
