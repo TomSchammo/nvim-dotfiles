@@ -60,8 +60,62 @@ return {
 			},
 		})
 
+		vim.lsp.config("ltex_plus", {
+			filetypes = {
+				"bib",
+				"gitcommit",
+				"markdown",
+				"org",
+				"plaintex",
+				"rst",
+				"rnoweb",
+				"tex",
+				"pandoc",
+				"quarto",
+				"rmd",
+				"context",
+				"html",
+				"xhtml",
+				"mail",
+				"text",
+				"typst",
+			},
+			settings = {
+				ltex = {
+					enabled = {
+						"bibtex",
+						"gitcommit",
+						"markdown",
+						"org",
+						"tex",
+						"restructuredtext",
+						"rsweave",
+						"latex",
+						"quarto",
+						"rmd",
+						"context",
+						"html",
+						"xhtml",
+						"mail",
+						"plaintext",
+						"typst",
+					},
+				},
+			},
+		})
+
 		require("mason-lspconfig").setup({
-			ensure_installed = { "lua_ls", "pyright", "clangd", "bashls", "ltex", "texlab", "marksman", "cmake" },
+			ensure_installed = {
+				"lua_ls",
+				"pyright",
+				"clangd",
+				"bashls",
+				"ltex_plus",
+				"texlab",
+				"marksman",
+				"cmake",
+				"rust_analyzer",
+			},
 		})
 	end,
 }
