@@ -17,6 +17,8 @@ return {
 			"make",
 			"markdown",
 			"markdown_inline",
+			"bibtex",
+			"latex",
 			"vim",
 			"diff",
 			"gitcommit",
