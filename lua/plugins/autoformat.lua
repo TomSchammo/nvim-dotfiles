@@ -3,7 +3,7 @@ return {
 	dependencies = {
 		"WhoIsSethDaniel/mason-tool-installer.nvim",
 		dependencies = { "williamboman/mason.nvim" },
-    lazy = false,
+		lazy = false,
 		opts = {
 			ensure_installed = {
 				"stylua",
