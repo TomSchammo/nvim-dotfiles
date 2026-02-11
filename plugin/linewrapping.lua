@@ -13,7 +13,7 @@ end
 
 local function apply_visual_nav_for_ft()
 	local ft = vim.bo.filetype
-	if ft == "text" or ft == "markdown" or ft == "tex" then
+	if ft == "text" or ft == "markdown" or ft == "tex" or ft == "typst" then
 		enable_visual_nav()
 	else
 		disable_visual_nav()
@@ -78,7 +78,7 @@ end, { expr = true })
 
 -- Enable for specific filetypes
 vim.api.nvim_create_autocmd("FileType", {
-	pattern = { "markdown", "tex", "text" },
+	pattern = { "markdown", "plaintex", "tex", "text", "typst" },
 	callback = function()
 		vim.b.visual_nav_enabled = true
 		enable_visual_nav()
