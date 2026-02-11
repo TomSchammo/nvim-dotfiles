@@ -32,6 +32,11 @@ return {
 					"--sort-includes",
 				},
 			},
+			yapf = {
+				stdin = false,
+				args = { "--in-place", "$FILENAME" },
+				exit_codes = { 0, 1 },
+			},
 		},
 
 		-- Set default options
