@@ -4,7 +4,7 @@ return {
 
 	opts = {
 		keymap = {
-			["<K>"] = { "show", "show_documentation", "hide_documentation" },
+			-- ["<K>"] = { "show", "show_documentation", "hide_documentation" },
 			["<C-k>"] = { "scroll_documentation_up", "fallback" },
 			["<C-j>"] = { "scroll_documentation_down", "fallback" },
 			["<S-Tab>"] = { "select_prev", "fallback" },
