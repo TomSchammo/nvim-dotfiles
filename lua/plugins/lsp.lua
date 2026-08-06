@@ -1,3 +1,17 @@
+local function load_ltex_dict(path)
+	local f = io.open(path, "r")
+	if not f then
+		return {}
+	end
+	local content = f:read("*a")
+	f:close()
+	local ok, data = pcall(vim.json.decode, content)
+	if not ok or type(data) ~= "table" then
+		return {}
+	end
+	return data
+end
+
 return {
 	"neovim/nvim-lspconfig",
 	dependencies = {
@@ -82,6 +96,14 @@ return {
 			},
 			settings = {
 				ltex = {
+					language = "en-GB",
+					disabledRules = {
+						["en-GB"] = {
+							"OXFORD_SPELLING_Z_NOT_S",
+							"COMMA_PARENTHESIS_WHITESPACE",
+							"UPPERCASE_SENTENCE_START",
+						},
+					},
 					enabled = {
 						"bibtex",
 						"gitcommit",
@@ -100,6 +122,7 @@ return {
 						"plaintext",
 						"typst",
 					},
+					dictionary = load_ltex_dict(vim.env.HOME .. "/.ltex/dictionaries/dictionary.json"),
 				},
 			},
 		})
