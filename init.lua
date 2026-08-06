@@ -1,5 +1,5 @@
 -- set proper language (UTF-8 clipboard supoort)
-vim.api.nvim_exec("lang en_US.UTF-8", true)
+vim.cmd("lang en_US.UTF-8")
 
 -- setting tab size and so on
 vim.opt.tabstop = 2
@@ -47,8 +47,13 @@ vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv")
 vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv")
 
 -- diagnostics
-vim.keymap.set("n", "<leader>dj", vim.diagnostic.goto_next, { buffer = bufnr })
-vim.keymap.set("n", "<leader>dk", vim.diagnostic.goto_prev, { buffer = bufnr })
+vim.keymap.set("n", "<leader>dj", function()
+  vim.diagnostic.jump({ count = 1, float = true })
+end, { buffer = bufnr })
+
+vim.keymap.set("n", "<leader>dk", function()
+  vim.diagnostic.jump({ count = -1, float = true })
+end, { buffer = bufnr })
 vim.keymap.set("n", "<leader>dl", "<cmd>Telescope diagnostics<cr>", { buffer = bufnr })
 vim.keymap.set("n", "<leader>E", "<cmd>lua vim.diagnostic.open_float(nil, {focus=false})<cr>", { buffer = bufnr })
 
