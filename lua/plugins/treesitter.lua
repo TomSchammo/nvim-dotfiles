@@ -1,7 +1,7 @@
 return {
 	"nvim-treesitter/nvim-treesitter",
 	lazy = false,
-	branch = "master",
+	branch = "main",
 	build = ":TSUpdate",
 	config = function()
 		local lang_list = {
@@ -27,20 +27,8 @@ return {
 			"git_rebase",
 		}
 
-		require("nvim-treesitter.configs").setup({
-			-- One of "all", "maintained" (parsers with maintainers), or a list of languages
-			ensure_installed = lang_list,
-
-			-- Install languages synchronously (only applied to `ensure_installed`)
-			sync_install = false,
-
-			-- Automatically install missing parsers when entering buffer
-			-- Recommendation: set to false if you don't have `tree-sitter` CLI installed locally
-			auto_install = true,
-
-			-- List of parsers to ignore installing
-			ignore_install = {},
-		})
+		-- no-op for parsers that are already installed
+		require("nvim-treesitter").install(lang_list)
 
 		vim.api.nvim_create_autocmd("FileType", {
 			pattern = lang_list,
