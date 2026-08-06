@@ -74,9 +74,14 @@ return {
 			},
 		})
 
+		vim.lsp.config("tinymist", {
+			exportPdf = "onType",
+			formatterMode = "tyststyle",
+		})
+
 		vim.lsp.config("ltex_plus", {
 			filetypes = {
-				"bib",
+				-- "bib",
 				"gitcommit",
 				"markdown",
 				"org",
@@ -105,7 +110,7 @@ return {
 						},
 					},
 					enabled = {
-						"bibtex",
+						-- "bibtex",
 						"gitcommit",
 						"markdown",
 						"org",
@@ -138,6 +143,7 @@ return {
 				"marksman",
 				"cmake",
 				"rust_analyzer",
+				"tinymist",
 			},
 		})
 	end,
