@@ -30,27 +30,13 @@ return {
 				local client = vim.lsp.get_client_by_id(ev.data.client_id)
 				local bufnr = ev.buf
 
-				vim.keymap.set("n", "<leader>dj", vim.diagnostic.goto_next, { buffer = bufnr })
-				vim.keymap.set("n", "<leader>dk", vim.diagnostic.goto_prev, { buffer = bufnr })
-
-				if vim.bo.filetype == "rust" then
-					vim.keymap.set("n", "K", "<cmd>RustHoverActions<cr>", { buffer = bufnr })
-				else
-					vim.keymap.set("n", "K", vim.lsp.buf.hover, { buffer = bufnr })
-				end
+				vim.keymap.set("n", "K", vim.lsp.buf.hover, { buffer = bufnr })
 				vim.keymap.set("n", "gd", vim.lsp.buf.definition, { buffer = bufnr })
 				vim.keymap.set("n", "gt", vim.lsp.buf.type_definition, { buffer = bufnr })
 				vim.keymap.set("n", "gi", vim.lsp.buf.implementation, { buffer = bufnr })
 				vim.keymap.set("n", "ga", vim.lsp.buf.code_action, { buffer = bufnr })
 				vim.keymap.set("n", "<leader>rr", vim.lsp.buf.rename, { buffer = bufnr })
 				vim.keymap.set("n", "<leader>gr", "<cmd>Telescope lsp_references<cr>", { buffer = bufnr })
-				vim.keymap.set("n", "<leader>dl", "<cmd>Telescope diagnostics<cr>", { buffer = bufnr })
-				vim.keymap.set(
-					"n",
-					"<leader>E",
-					"<cmd>lua vim.diagnostic.open_float(nil, {focus=false})<cr>",
-					{ buffer = bufnr }
-				)
 
 				if client.server_capabilities.documentHighlightProvider then
 					vim.cmd([[
